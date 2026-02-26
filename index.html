@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patrimonia Conseil — Gestion de Patrimoine</title>
+    <style>
+        :root {
+            --primary: #1a3a5c;
+            --accent: #c8a45a;
+            --light: #f5f2ec;
+            --dark: #0d1f33;
+            --text: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ── Navigation ── */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+            background: rgba(26, 58, 92, 0.95);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--accent);
+            text-decoration: none;
+            letter-spacing: 1px;
+        }
+
+        .nav-links { list-style: none; display: flex; gap: 2rem; }
+        .nav-links a {
+            color: #fff;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+
+        .nav-cta {
+            background: var(--accent);
+            color: var(--dark) !important;
+            padding: 0.5rem 1.2rem;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .nav-cta:hover { opacity: 0.9; }
+
+        /* ── Hero ── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(135deg, var(--dark) 0%, var(--primary) 100%);
+            color: #fff;
+            padding: 6rem 5% 4rem;
+        }
+
+        .hero-content { max-width: 750px; }
+
+        .hero h1 {
+            font-size: 3rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span { color: var(--accent); }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.85;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.9rem 2.2rem;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .btn:hover { transform: translateY(-2px); box-shadow: 0 6px 20px rgba(0,0,0,0.25); }
+
+        .btn-primary { background: var(--accent); color: var(--dark); }
+        .btn-outline { border: 2px solid #fff; color: #fff; margin-left: 1rem; }
+
+        /* ── Sections communs ── */
+        section { padding: 5rem 5%; }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: #666;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title .bar {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 1rem auto 0;
+        }
+
+        /* ── Services ── */
+        #services { background: var(--light); }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 2.5rem 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.3rem;
+            color: var(--primary);
+            margin-bottom: 0.8rem;
+        }
+
+        .service-card p { color: #555; font-size: 0.95rem; }
+
+        /* ── Chiffres clés ── */
+        #chiffres { background: var(--primary); color: #fff; }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .stat h3 {
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat p { opacity: 0.85; }
+
+        /* ── Pourquoi nous ── */
+        .reasons-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .reason { display: flex; gap: 1rem; align-items: flex-start; }
+
+        .reason-icon {
+            flex-shrink: 0;
+            width: 50px; height: 50px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+        }
+
+        .reason h4 { color: var(--primary); margin-bottom: 0.3rem; }
+        .reason p { color: #555; font-size: 0.9rem; }
+
+        /* ── Témoignages ── */
+        #temoignages { background: var(--light); }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .testimonial {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 8px;
+            border-left: 4px solid var(--accent);
+        }
+
+        .testimonial p { font-style: italic; color: #555; margin-bottom: 1rem; }
+        .testimonial .author { font-weight: 600; color: var(--primary); }
+        .testimonial .role { font-size: 0.85rem; color: #888; }
+
+        /* ── Contact / CTA ── */
+        #contact {
+            background: linear-gradient(135deg, var(--dark), var(--primary));
+            color: #fff;
+            text-align: center;
+        }
+
+        #contact h2 { font-size: 2.2rem; margin-bottom: 1rem; }
+        #contact p { opacity: 0.85; max-width: 600px; margin: 0 auto 2rem; }
+
+        .contact-form {
+            max-width: 500px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 0.9rem 1rem;
+            border: none;
+            border-radius: 4px;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .contact-form textarea { resize: vertical; min-height: 120px; }
+
+        .contact-form button {
+            background: var(--accent);
+            color: var(--dark);
+            border: none;
+            padding: 1rem;
+            border-radius: 4px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: opacity 0.3s;
+        }
+
+        .contact-form button:hover { opacity: 0.9; }
+
+        /* ── Footer ── */
+        footer {
+            background: var(--dark);
+            color: rgba(255,255,255,0.6);
+            text-align: center;
+            padding: 2rem 5%;
+            font-size: 0.9rem;
+        }
+
+        footer a { color: var(--accent); text-decoration: none; }
+
+        /* ── Responsive ── */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .btn-outline { margin-left: 0; margin-top: 0.8rem; }
+            .hero .btn { display: block; width: 100%; text-align: center; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Navigation -->
+<nav>
+    <a href="#" class="logo">PATRIMONIA</a>
+    <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#pourquoi">Pourquoi nous</a></li>
+        <li><a href="#temoignages">Témoignages</a></li>
+        <li><a href="#contact" class="nav-cta">Prendre RDV</a></li>
+    </ul>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+    <div class="hero-content">
+        <h1>Construisez et protégez votre <span>patrimoine</span> en toute sérénité</h1>
+        <p>Un accompagnement sur-mesure par des experts indépendants pour optimiser votre épargne, préparer votre retraite et transmettre votre patrimoine.</p>
+        <a href="#contact" class="btn btn-primary">Bilan patrimonial gratuit</a>
+        <a href="#services" class="btn btn-outline">Découvrir nos services</a>
+    </div>
+</section>
+
+<!-- Services -->
+<section id="services">
+    <div class="section-title">
+        <h2>Nos expertises</h2>
+        <p>Des solutions adaptées à chaque étape de votre vie patrimoniale</p>
+        <div class="bar"></div>
+    </div>
+    <div class="services-grid">
+        <div class="service-card">
+            <div class="service-icon">📊</div>
+            <h3>Bilan patrimonial</h3>
+            <p>Analyse complète de votre situation financière, fiscale et juridique pour définir une stratégie personnalisée.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🏠</div>
+            <h3>Investissement immobilier</h3>
+            <p>Accompagnement dans vos projets immobiliers : SCPI, LMNP, Pinel, déficit foncier et immobilier direct.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">📈</div>
+            <h3>Placements financiers</h3>
+            <p>Sélection des meilleurs supports : assurance-vie, PEA, compte-titres, private equity et fonds structurés.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🛡️</div>
+            <h3>Optimisation fiscale</h3>
+            <p>Réduction d'impôts dans le respect de la législation grâce à des dispositifs adaptés à votre profil.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🎯</div>
+            <h3>Préparation retraite</h3>
+            <p>Anticipez votre retraite avec des solutions d'épargne performantes : PER, capitalisation, rentes.</p>
+        </div>
+        <div class="service-card">
+            <div class="service-icon">🤝</div>
+            <h3>Transmission</h3>
+            <p>Organisez la transmission de votre patrimoine dans les meilleures conditions fiscales et familiales.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Chiffres clés -->
+<section id="chiffres">
+    <div class="section-title">
+        <h2 style="color:#fff">Patrimonia en chiffres</h2>
+        <div class="bar"></div>
+    </div>
+    <div class="stats-grid">
+        <div class="stat">
+            <h3>15+</h3>
+            <p>Années d'expérience</p>
+        </div>
+        <div class="stat">
+            <h3>850</h3>
+            <p>Clients accompagnés</p>
+        </div>
+        <div class="stat">
+            <h3>120M€</h3>
+            <p>d'actifs sous conseil</p>
+        </div>
+        <div class="stat">
+            <h3>97%</h3>
+            <p>Taux de satisfaction</p>
+        </div>
+    </div>
+</section>
+
+<!-- Pourquoi nous -->
+<section id="pourquoi">
+    <div class="section-title">
+        <h2>Pourquoi choisir Patrimonia ?</h2>
+        <p>Notre approche se distingue par son indépendance et sa rigueur</p>
+        <div class="bar"></div>
+    </div>
+    <div class="reasons-grid">
+        <div class="reason">
+            <div class="reason-icon">⚖️</div>
+            <div>
+                <h4>Indépendance totale</h4>
+                <p>Aucun lien capitalistique avec des banques ou assureurs. Nos conseils servent uniquement vos intérêts.</p>
+            </div>
+        </div>
+        <div class="reason">
+            <div class="reason-icon">🎓</div>
+            <div>
+                <h4>Expertise certifiée</h4>
+                <p>Conseillers certifiés CIF, enregistrés à l'ORIAS et membres de la CNCGP.</p>
+            </div>
+        </div>
+        <div class="reason">
+            <div class="reason-icon">🔍</div>
+            <div>
+                <h4>Transparence</h4>
+                <p>Honoraires clairs, sans frais cachés. Vous savez exactement ce que vous payez.</p>
+            </div>
+        </div>
+        <div class="reason">
+            <div class="reason-icon">📞</div>
+            <div>
+                <h4>Suivi personnalisé</h4>
+                <p>Un conseiller dédié disponible pour ajuster votre stratégie au fil du temps.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Témoignages -->
+<section id="temoignages">
+    <div class="section-title">
+        <h2>Ce que disent nos clients</h2>
+        <div class="bar"></div>
+    </div>
+    <div class="testimonials-grid">
+        <div class="testimonial">
+            <p>« Grâce à Patrimonia, j'ai pu réduire mes impôts de 8 000 € par an tout en préparant ma retraite sereinement. Un accompagnement de qualité. »</p>
+            <div class="author">Marie-Claire D.</div>
+            <div class="role">Cadre supérieure — Cliente depuis 2021</div>
+        </div>
+        <div class="testimonial">
+            <p>« Leur indépendance fait toute la différence. Pour la première fois, j'ai le sentiment que les conseils reçus servent réellement mes intérêts. »</p>
+            <div class="author">Thomas R.</div>
+            <div class="role">Chef d'entreprise — Client depuis 2019</div>
+        </div>
+        <div class="testimonial">
+            <p>« Un suivi rigoureux et humain. Mon conseiller prend le temps d'expliquer chaque recommandation avec pédagogie. »</p>
+            <div class="author">Sophie & Laurent M.</div>
+            <div class="role">Profession libérale — Clients depuis 2022</div>
+        </div>
+    </div>
+</section>
+
+<!-- Contact / CTA -->
+<section id="contact">
+    <h2>Prenez votre avenir financier en main</h2>
+    <p>Demandez votre bilan patrimonial gratuit et sans engagement. Un conseiller vous recontacte sous 24h.</p>
+    <form class="contact-form" action="https://formsubmit.co/sylvain.moineau@hotmail.fr" method="POST">
+        <input type="hidden" name="_subject" value="Nouvelle demande de bilan patrimonial">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="">
+        <input type="text" name="name" placeholder="Nom complet" required>
+        <input type="email" name="email" placeholder="Adresse email" required>
+        <input type="tel" name="phone" placeholder="Téléphone">
+        <textarea name="message" placeholder="Décrivez brièvement votre projet ou vos objectifs patrimoniaux..."></textarea>
+        <button type="submit">Demander mon bilan gratuit</button>
+    </form>
+</section>
+
+<!-- Footer -->
+<footer>
+    <p>&copy; 2026 Patrimonia Conseil — Tous droits réservés | <a href="#">Mentions légales</a> | <a href="#">Politique de confidentialité</a></p>
+    <p style="margin-top:0.5rem;">Conseil en Investissements Financiers (CIF) — Enregistré à l'ORIAS</p>
+</footer>
+
+</body>
+</html>
